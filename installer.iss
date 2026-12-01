@@ -1,5 +1,5 @@
 ; Inno Setup Script for SyncSecure 22 (Stable Installer Edition)
-; Matches RDP Shadow style and installation architecture (x64 / AMD64 Windows)
+; x64 / AMD64 Windows Architecture
 
 #define MyAppName "SyncSecure 22"
 #define MyAppVersion "1.0.0"
