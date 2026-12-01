@@ -10,7 +10,7 @@ using SyncSecure22.Models;
 namespace SyncSecure22.Services
 {
     /// <summary>
-    /// Persistent device credential store implementing RDP Shadow's 2-step DPAPI + App-Bound model
+    /// Persistent device credential store implementing SyncSecure 22's 2-step DPAPI + App-Bound model
     /// with fail-closed corruption handling, explicit legacy-migration gating, atomic writes, and .bak recovery.
     /// </summary>
     public class DeviceManager

@@ -1,8 +1,7 @@
 <#
 .SYNOPSIS
     Builds SyncSecure 22 (Release x64 Portable + Inno Setup 6 Stable Installer)
-    matching the RDP Shadow build and packaging pipeline, with optional Authenticode
-    signing and SHA-256 checksum manifest generation.
+    with optional Authenticode signing and SHA-256 checksum manifest generation.
 #>
 [CmdletBinding()]
 param(
@@ -44,7 +43,7 @@ function Invoke-CodeSign {
     }
 }
 
-Write-Host "=== SyncSecure 22 Release Packaging (RDP Shadow Style) ===" -ForegroundColor Cyan
+Write-Host "=== SyncSecure 22 Release Packaging ===" -ForegroundColor Cyan
 
 if (-not $SkipPublish) {
     Write-Host "[1/4] Publishing Release x64 single-file binary (.NET 10 LTS)..." -ForegroundColor Yellow

@@ -57,7 +57,7 @@ namespace SyncSecure22.Controls
         private const int ScrollBtnWidth = 22;
         private const int TabSpacing = 3;
 
-        // Modern Blue Active Tab Palette (Consistent with RDP Shadow)
+        // Modern Blue Active Tab Palette
         private static readonly Color ColorStripBg = Color.FromArgb(24, 26, 30);
         private static readonly Color ColorActiveTabTop = Color.FromArgb(16, 130, 230);
         private static readonly Color ColorActiveTabBottom = Color.FromArgb(0, 108, 204);

@@ -11,13 +11,26 @@
 [![Security: Verified Architecture](https://img.shields.io/badge/Security-AES--256--GCM%20%2B%20DPAPI-2ea44f?logo=security&logoColor=white)](docs/SECURITY_AUDIT_REPORT.md)
 [![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-success.svg)](Stable/)
 
-**SyncSecure 22** is a high-reliability, dual-panel SFTP and local file transfer utility built for Windows (`.NET 10.0 LTS` WinForms x64). Inspired by **LFTP**, **WinSCP**, and **RDP Shadow**, it pairs a clean Chrome-tabbed dual-panel explorer with resilient `.syncpart` byte-offset resume, SHA-256 integrity verification, and a 2-step App-Bound AES-256-GCM + Windows DPAPI credential and host-key store.
+**SyncSecure 22** is a high-reliability, dual-panel SFTP and local file transfer utility built for Windows (`.NET 10.0 LTS` WinForms x64). Inspired by **LFTP** and **WinSCP**, it pairs a clean Chrome-tabbed dual-panel explorer with resilient `.syncpart` byte-offset resume, SHA-256 integrity verification, and a 2-step App-Bound AES-256-GCM + Windows DPAPI credential and host-key store.
 
-[Key Features](#-key-features) • [Security Architecture](#-security--cryptographic-architecture) • [Downloads](#-downloads--installation-windows-x64--amd64) • [Building from Source](#-building-from-source) • [Documentation](#-documentation)
+[Screenshots](#-screenshots) • [Key Features](#-key-features) • [Security Architecture](#-security--cryptographic-architecture) • [Downloads](#-downloads--installation-windows-x64--amd64) • [Building from Source](#-building-from-source) • [Documentation](#-documentation)
 
 ---
 
 </div>
+
+## 📸 Screenshots
+
+### Dual-Panel Workspace & Home Saved Devices
+![SyncSecure 22 Home & Local File Panel](assets/screenshots/home-dual-panel.png)
+
+### Side-by-Side Local ↔ Remote SFTP Transfer & `.syncpart` Auto-Resume
+![SyncSecure 22 Dual-Panel SFTP Transfer](assets/screenshots/dual-panel-transfer.png)
+
+### Remote SFTP Connection Vault (App-Bound AES-256-GCM + DPAPI)
+![SyncSecure 22 Add Remote PC Dialog](assets/screenshots/add-device-vault.png)
+
+---
 
 ## 🚀 Key Features
 

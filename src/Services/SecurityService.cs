@@ -8,7 +8,7 @@ using Microsoft.Win32;
 namespace SyncSecure22.Services
 {
     /// <summary>
-    /// Dual-layer credential and storage encryption service matching RDP Shadow's 2-step DPAPI architecture:
+    /// Dual-layer credential and storage encryption service using a 2-step App-Bound DPAPI architecture:
     /// Step 1 (Per-field): Windows DPAPI (CurrentUser + entropy) isolates credentials per Windows user account.
     /// Step 2 (Storage envelope): App-Bound AES-256-GCM (bound to MachineGuid, User SID, and App Identity)
     /// wrapped inside Windows DPAPI (CurrentUser) protects persisted storage against tampering and offline extraction.
