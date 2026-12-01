@@ -1,0 +1,3 @@
+﻿de8371011368e67d93f00428ccf430c34bdd40abb08e1c3503e1655deeb320b1  bin/SyncSecure22.exe
+de8371011368e67d93f00428ccf430c34bdd40abb08e1c3503e1655deeb320b1  Portable/SyncSecure22_v1.0.0_x64_AMD_Portable.exe
+2c051f2cf39281965ddd5d086ed04392aa6d3e2c5effde6d27c7422a48d7250c  Stable/SyncSecure22_v1.0.0_Setup_x64_AMD.exe

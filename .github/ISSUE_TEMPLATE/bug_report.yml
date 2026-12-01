@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a bug, crash, or unexpected transfer/UI behavior in SyncSecure 22.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thank you for helping improve SyncSecure 22! Please do **not** include server passwords,
+        private SSH keys, internal IP addresses, or sensitive credentials in your bug report.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component Affected
+      options:
+        - Dual-Panel UI & ChromeTabStrip
+        - Home View & Device Card Management
+        - File Browser (Local / SFTP Navigation)
+        - Resilient Transfer Engine (.syncpart / Auto-Retry / Queue)
+        - Credential Storage & Known Hosts (AES-256-GCM / DPAPI)
+        - Windows Installer / Portable Executable
+        - Other / Unsure
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: Operating System & Environment
+      description: Specific OS build (e.g., Windows 11 24H2 x64, Windows Server 2022).
+      placeholder: "Windows 11 Pro 24H2 (x64)"
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: SyncSecure 22 Version
+      placeholder: "v1.0.0 (Portable or Setup)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Provide a clear and concise description of the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Step-by-step instructions to reproduce the problem.
+      placeholder: |
+        1. Open SyncSecure 22
+        2. Open Local PC tab and remote SFTP tab
+        3. Select files/folders and click Transfer
+        4. Observe error or behavior...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Error Messages
+      description: Redacted error messages from `%LOCALAPPDATA%\SyncSecure22\startup_error.log` or the transfer queue (ensure sensitive data is removed).
+      render: shell
