@@ -1,0 +1,61 @@
+# ==============================================================================
+# SyncSecure 22 - Git Ignore Rules
+# ==============================================================================
+
+# Visual Studio & .NET Build Output
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VisualState.xml
+*.nupkg
+*.snupkg
+publish/
+
+# Allow committed production release binaries in Portable and Stable directories
+!Portable/
+!Portable/**
+!Stable/
+!Stable/**
+
+# Debug / Profiling Symbols
+*.pdb
+*.ilk
+*.idb
+
+# Inno Setup Temporary Compiler Files
+_issetup/
+*.tmp
+
+# Python & Local Helper Cache
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# OS Specific & Metadata
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Temporary Test Files & Logs
+test_*.png
+test_*.ps1
+scratch/
+diag_test/
+*.corrupt_*
+startup_error.log
+
+# Local Development History & AI Agent Memory (Strictly local to master workspace)
+Development History/
+sync_development_history.py
+AGENTS.md
+GEMINI.md
+.agents/
+.gemini/

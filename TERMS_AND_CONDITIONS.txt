@@ -1,0 +1,39 @@
+# SyncSecure 22 - Terms and Conditions & End-User License Agreement (EULA)
+Version: 1.0.0 (Release Date: 2026)
+
+PLEASE READ THESE TERMS AND CONDITIONS CAREFULLY BEFORE USING SYNCHSECURE 22 SOFTWARE.
+
+1. ACCEPTANCE OF TERMS
+By downloading, installing, copying, or using SyncSecure 22 ("Software"), you agree to be bound by the terms and conditions of this Agreement. If you do not agree to these terms, do not install or use the Software.
+
+2. LICENSE GRANT
+SyncSecure grants you a non-exclusive, non-transferable, revocable license to install and execute the Software on any compatible Windows device for personal, professional, or commercial file transfer and synchronization purposes.
+
+3. PRIVACY & LOCAL PROCESSING GUARANTEE
+- Zero Telemetry: SyncSecure 22 does NOT collect, track, store, or transmit your files, credentials, or personal telemetry to any external servers or third-party cloud services.
+- Local Credential Encryption: All stored connection credentials (hosts, usernames, passwords, private keys) are encrypted locally using Microsoft Windows DPAPI (Data Protection API) hardware-bound cryptography. Only your logged-in Windows account can decrypt these credentials.
+
+4. SECURITY & PERMITTED USE
+- You are granted the right to use SyncSecure 22 for secure local and remote file transfer over authenticated SFTP / SSH and local storage media.
+- You agree not to use the Software to violate applicable laws, breach network access authorizations, or transmit malicious code.
+- Reverse engineering or decompiling for security auditing is permitted under applicable fair use laws.
+
+5. HIGH-SPEED RESILIENT TRANSFER & INTEGRITY
+- SyncSecure 22 features resilient automatic retry, auto-resume for interrupted transfers, and cryptographic SHA-256 hash verification to guarantee 100% byte-for-byte data integrity.
+- While the Software implements state-of-the-art error recovery and hash checking, you remain responsible for maintaining regular independent backups of critical data.
+
+6. DISCLAIMER OF WARRANTIES
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE.
+
+7. LIMITATION OF LIABILITY
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL SYNCHSECURE OR ITS CONTRIBUTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING LOSS OF USE, DATA, REVENUE, OR PROFIT) ARISING OUT OF THE USE OR INABILITY TO USE THIS SOFTWARE.
+
+8. TERMINATION
+This license is effective until terminated. Your rights under this license will terminate automatically without notice if you fail to comply with any of its terms.
+
+Copyright (c) 2026 SyncSecure. All rights reserved.
+
+------------------------------------------------------------
+Please select [I accept the agreement] to proceed.
+------------------------------------------------------------
+

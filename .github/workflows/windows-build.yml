@@ -1,0 +1,47 @@
+name: Windows Build & Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+    - name: Setup .NET 10 SDK
+      uses: actions/setup-dotnet@c2fa09f4c2f74a3a7ef7a502d2159d516f61a7e2 # v4.3.1
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Restore Dependencies
+      run: dotnet restore src/SyncSecure22.csproj
+
+    - name: Check NuGet Vulnerabilities
+      run: dotnet list src/SyncSecure22.csproj package --vulnerable --include-transitive
+
+    - name: Build Debug & Run Automated Diagnostic Tests
+      run: |
+        dotnet build src/SyncSecure22.csproj -c Debug
+        $dbgExe = (Resolve-Path "src/bin/Debug/net10.0-windows/win-x64/SyncSecure22.exe").Path
+        $p1 = Start-Process -FilePath $dbgExe -ArgumentList "--test" -Wait -PassThru -RedirectStandardOutput "test_out.txt"
+        Get-Content "test_out.txt"
+        if ($p1.ExitCode -ne 0) { throw "Diagnostic tests failed with exit code $($p1.ExitCode)" }
+        $p2 = Start-Process -FilePath $dbgExe -ArgumentList "--test-ui" -Wait -PassThru
+        if ($p2.ExitCode -ne 0) { throw "UI instantiation check failed with exit code $($p2.ExitCode)" }
+
+    - name: Publish Release Single-File Binary (win-x64)
+      run: |
+        dotnet publish src/SyncSecure22.csproj -c Release -r win-x64 -o publish
+        if (-not (Test-Path "publish/SyncSecure22.exe")) {
+          Write-Error "Build output missing!"
+        }
+        Write-Host "Build verification passed: publish/SyncSecure22.exe exists."
