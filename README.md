@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows%20x64%20(.NET%2010.0)-0078D7?logo=windows&logoColor=white)](src/)
-[![Security Audit](https://img.shields.io/badge/Security%20Audit-0%20Fixable%20Findings-2ea44f?logo=security&logoColor=white)](docs/SECURITY_AUDIT_REPORT.md)
+[![Security: Verified Architecture](https://img.shields.io/badge/Security-AES--256--GCM%20%2B%20DPAPI-2ea44f?logo=security&logoColor=white)](docs/SECURITY_AUDIT_REPORT.md)
 [![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-success.svg)](Stable/)
 
 **SyncSecure 22** is a high-reliability, dual-panel SFTP and local file transfer utility built for Windows (`.NET 10.0 LTS` WinForms x64). Inspired by **LFTP**, **WinSCP**, and **RDP Shadow**, it pairs a clean Chrome-tabbed dual-panel explorer with resilient `.syncpart` byte-offset resume, SHA-256 integrity verification, and a 2-step App-Bound AES-256-GCM + Windows DPAPI credential and host-key store.
@@ -34,9 +34,11 @@
 
 ### 🛡️ 3. Security & Cryptographic Architecture
 - **Dual-Layer App-Bound AES-256-GCM + DPAPI (`SecurityService`)**:
-  Seals `devices.json` and `known_hosts.json` under AES-256-GCM (`SS22_APPBOUND_V1:`) keyed via Windows `MachineGuid` + `UserSID` + application identity wrapped in Windows DPAPI (`CurrentUser`), with fail-closed integrity verification, atomic writes, and `.bak` recovery.
+  Seals `devices.json` and `known_hosts.json` under AES-256-GCM (`SS22_APPBOUND_V1:`) keyed via `IncrementalHash` over Windows `MachineGuid`, Windows `UserSID`, and application identity wrapped in Windows DPAPI (`CurrentUser`), with fail-closed integrity verification, atomic writes, and `.bak` recovery.
 - **TOFU Host Key Pinning (`KnownHostsManager`)**: Prompts interactively defaulting to **No** on unrecognized hosts and halts immediately on key mismatches.
-- **Path & Link Safety (`SafePathHelper`, `SftpClientHelper`)**: Preserves drive roots (`D:\`), neutralizes DOS reserved names and NTFS ADS (`:`), enforces `ReparsePoint` & recursion bounds (`64`), and deletes remote symlinks safely without traversing symlink targets.
+- **Fail-Closed Key Authentication**: Enforces explicit SSH key file presence (`FileNotFoundException`) without falling back to password authentication.
+- **Path & Link Safety (`SafePathHelper`, `SftpClientHelper`)**: Preserves drive roots (`D:\`), neutralizes DOS reserved names and NTFS ADS (`:`), enforces `ReparsePoint` & recursion bounds (`64`), and inspects remote symlinks non-dereferencing via `SSH_FXP_READDIR` before deletion.
+- **Memory & Log Hygiene**: Avoids pre-populating plaintext secrets into edit dialogs, clears password fields on `Dispose`, and redacts usernames, home paths, and credential patterns in error logs.
 
 ---
 
@@ -73,7 +75,7 @@ flowchart TD
 | **Portable Edition** | Standalone zero-install self-contained single-file executable (`.NET 10.0` bundled) | [SyncSecure22_v1.0.0_x64_AMD_Portable.exe](Portable/SyncSecure22_v1.0.0_x64_AMD_Portable.exe) |
 | **SHA-256 Checksums** | Cryptographic hashes for released executables and setup wizard | [SHA256SUMS.txt](SHA256SUMS.txt) |
 
-> **Code Signing Note (`SS22-BIN-001`)**: Release signing integration (`-SignThumbprint`, HTTPS timestamp server, Inno Setup `SignedUninstaller`) is built into [`build_release.ps1`](build_release.ps1) and [`installer.iss`](installer.iss); supply an authorized code-signing certificate thumbprint when publishing signed enterprise builds.
+> **Authenticode Signing Support**: [`build_release.ps1`](build_release.ps1) and [`installer.iss`](installer.iss) support enterprise code signing via `-SignThumbprint` (SHA-256 digests, HTTPS DigiCert timestamping, and Inno Setup `SignedUninstaller`).
 
 ---
 
@@ -106,7 +108,7 @@ powershell -ExecutionPolicy Bypass -File .\build_release.ps1
 SyncSecure22/
 ├── .github/                  <-- CI workflow (.NET 10 build + tests), Dependabot, templates
 ├── assets/                   <-- Application icon (app.ico & app_icon.png)
-├── docs/                     <-- Release notes & Security Audit Report (MD + PDF)
+├── docs/                     <-- Release notes & Security Architecture Report (MD + PDF)
 ├── Portable/                 <-- Standalone x64 Portable binary
 ├── Stable/                   <-- Inno Setup 6 x64 Setup Wizard
 ├── src/                      <-- C# .NET 10.0 WinForms source code
@@ -127,8 +129,8 @@ SyncSecure22/
 
 - [Release Notes (v1.0.0)](docs/RELEASE_NOTES_v1.0.md)
 - [Security Policy & Cryptographic Model](SECURITY.md)
-- [Security Audit Report (PDF)](docs/SyncSecure22_Security_Audit_Report.pdf)
-- [Security Audit Report (Markdown)](docs/SECURITY_AUDIT_REPORT.md)
+- [Security Architecture & Verification Report (PDF)](docs/SyncSecure22_Security_Audit_Report.pdf)
+- [Security Architecture & Verification Report (Markdown)](docs/SECURITY_AUDIT_REPORT.md)
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 - [Terms & Conditions](TERMS_AND_CONDITIONS.txt)
